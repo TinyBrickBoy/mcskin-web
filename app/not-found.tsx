@@ -6,26 +6,19 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main className="container" style={{ textAlign: "center", padding: "120px 0" }}>
-        <span className="eyebrow">Error 404</span>
-        <h1 style={{ fontSize: "clamp(2.5rem,8vw,5rem)", margin: "10px 0" }}>
+      <main className="mx-auto flex max-w-6xl flex-col items-center px-5 py-28 text-center">
+        <p className="text-sm font-medium text-accent">Error 404</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
           No skin lives here
         </h1>
-        <p
-          style={{
-            color: "var(--text-soft)",
-            maxWidth: "46ch",
-            margin: "0 auto 28px",
-          }}
-        >
-          This page doesn&apos;t exist. Maybe you&apos;ll find what you&apos;re
-          looking for on the home page or in the docs.
+        <p className="mt-4 max-w-md text-fg-muted">
+          This page doesn&apos;t exist. Try the home page or the documentation.
         </p>
-        <div className="hero-cta" style={{ justifyContent: "center" }}>
-          <Link className="btn btn-primary" href="/">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link href="/" className="btn btn-primary">
             Back home
           </Link>
-          <Link className="btn btn-ghost" href="/docs">
+          <Link href="/docs" className="btn btn-secondary">
             API docs
           </Link>
         </div>

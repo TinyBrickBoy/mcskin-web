@@ -1,11 +1,9 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { useState } from "react";
 
 function copyText(text: string): Promise<void> {
-  if (navigator.clipboard?.writeText) {
-    return navigator.clipboard.writeText(text);
-  }
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
   return new Promise((resolve) => {
     const ta = document.createElement("textarea");
     ta.value = text;
@@ -24,13 +22,9 @@ function copyText(text: string): Promise<void> {
 export default function CodeBlock({
   tab,
   code,
-  children,
 }: {
   tab: string;
-  /** Raw text that gets copied. */
   code: string;
-  /** Optional syntax-highlighted rendering; falls back to `code`. */
-  children?: ReactNode;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -42,14 +36,20 @@ export default function CodeBlock({
   }
 
   return (
-    <div className="code-block">
-      <div className="bar">
-        <span className="tab">{tab}</span>
-        <button className="copy-btn" type="button" onClick={onCopy}>
-          {copied ? "Copied ✓" : "Copy"}
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0b0b0f]">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
+        <span className="font-mono text-xs text-zinc-400">{tab}</span>
+        <button
+          type="button"
+          onClick={onCopy}
+          className="rounded-md border border-white/10 px-2 py-1 text-xs text-zinc-400 transition-colors hover:border-white/20 hover:text-zinc-100"
+        >
+          {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre>{children ?? code}</pre>
+      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-zinc-100">
+        {code}
+      </pre>
     </div>
   );
 }

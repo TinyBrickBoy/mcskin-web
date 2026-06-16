@@ -2,55 +2,81 @@ import Link from "next/link";
 
 const year = new Date().getFullYear();
 
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { href: "/#features", label: "Features", ext: false },
+      { href: "/#playground", label: "Playground", ext: false },
+      { href: "/#endpoints", label: "Endpoints", ext: false },
+    ],
+  },
+  {
+    title: "Developers",
+    links: [
+      { href: "/docs", label: "Documentation", ext: false },
+      { href: "/docs#self-hosting", label: "Self-hosting", ext: false },
+      { href: "https://api.mcskin.me/health", label: "API status", ext: true },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      { href: "https://github.com/tinybrickboy/mcskin-api", label: "API repo", ext: true },
+      { href: "https://github.com/tinybrickboy/mcskin-web", label: "Web repo", ext: true },
+    ],
+  },
+];
+
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer-grid">
-          <div>
-            <Link className="brand" href="/">
-              <span>
-                mcskin<b>.me</b>
+    <footer className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-5 py-12">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+          <div className="md:max-w-xs">
+            <Link href="/" className="flex items-center gap-2 text-[15px] font-semibold">
+              <span className="grid size-6 place-items-center rounded-md bg-accent text-[11px] font-bold text-white">
+                mc
               </span>
+              mcskin<span className="text-fg-subtle">.me</span>
             </Link>
-            <p style={{ marginTop: 12, maxWidth: "34ch" }}>
+            <p className="mt-3 text-sm leading-6 text-fg-muted">
               A fast, lightweight Minecraft skin &amp; avatar API. Built with Go,
               using only the standard library.
             </p>
           </div>
-          <div>
-            <h5>Product</h5>
-            <a href="/#features">Features</a>
-            <a href="/#playground">Playground</a>
-            <a href="/#endpoints">Endpoints</a>
-          </div>
-          <div>
-            <h5>Developers</h5>
-            <Link href="/docs">Documentation</Link>
-            <Link href="/docs#self-hosting">Self-hosting</Link>
-            <a href="https://api.mcskin.me/health" rel="noopener" target="_blank">
-              API status
-            </a>
-          </div>
-          <div>
-            <h5>Project</h5>
-            <a
-              href="https://github.com/tinybrickboy/mcskin-api"
-              rel="noopener"
-              target="_blank"
-            >
-              API repo
-            </a>
-            <a
-              href="https://github.com/tinybrickboy/mcskin-web"
-              rel="noopener"
-              target="_blank"
-            >
-              Web repo
-            </a>
-          </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h3 className="text-sm font-semibold">{col.title}</h3>
+              <ul className="mt-3 space-y-2.5">
+                {col.links.map((l) =>
+                  l.ext ? (
+                    <li key={l.label}>
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="text-sm text-fg-muted transition-colors hover:text-fg"
+                      >
+                        {l.label}
+                      </a>
+                    </li>
+                  ) : (
+                    <li key={l.label}>
+                      <Link
+                        href={l.href}
+                        className="text-sm text-fg-muted transition-colors hover:text-fg"
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  )
+                )}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="footer-bottom">
+        <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} mcskin.me · MIT License</span>
           <span>Not affiliated with Mojang or Microsoft.</span>
         </div>
@@ -61,21 +87,22 @@ export function Footer() {
 
 export function FooterSlim() {
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer-bottom">
-          <span>© {year} mcskin.me · MIT License</span>
-          <span>
-            <Link href="/">Home</Link> ·{" "}
-            <a
-              href="https://github.com/tinybrickboy/mcskin-api"
-              rel="noopener"
-              target="_blank"
-            >
-              GitHub
-            </a>
-          </span>
-        </div>
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
+        <span>© {year} mcskin.me · MIT License</span>
+        <span className="flex gap-4">
+          <Link href="/" className="transition-colors hover:text-fg">
+            Home
+          </Link>
+          <a
+            href="https://github.com/tinybrickboy/mcskin-api"
+            target="_blank"
+            rel="noopener"
+            className="transition-colors hover:text-fg"
+          >
+            GitHub
+          </a>
+        </span>
       </div>
     </footer>
   );

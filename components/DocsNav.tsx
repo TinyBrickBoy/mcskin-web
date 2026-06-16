@@ -49,34 +49,43 @@ export default function DocsNav() {
       .filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
+      (entries) =>
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
     );
-
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, []);
 
   return (
-    <aside className="docs-nav" aria-label="Dokumentations-Navigation">
+    <nav className="space-y-6 text-sm">
       {GROUPS.map((group) => (
-        <div className="group" key={group.title}>
-          <h6>{group.title}</h6>
-          {group.links.map((l) => (
-            <a
-              key={l.id}
-              href={`#${l.id}`}
-              className={active === l.id ? "active" : undefined}
-            >
-              {l.label}
-            </a>
-          ))}
+        <div key={group.title}>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
+            {group.title}
+          </p>
+          <ul className="space-y-0.5 border-l border-border">
+            {group.links.map((l) => {
+              const on = active === l.id;
+              return (
+                <li key={l.id}>
+                  <a
+                    href={`#${l.id}`}
+                    className={
+                      "-ml-px block border-l py-1.5 pl-4 transition-colors " +
+                      (on
+                        ? "border-accent font-medium text-accent"
+                        : "border-transparent text-fg-muted hover:border-border-strong hover:text-fg")
+                    }
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       ))}
-    </aside>
+    </nav>
   );
 }
