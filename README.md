@@ -45,10 +45,10 @@ Die Seite wird über nginx ausgeliefert (siehe `Dockerfile` und `nginx.conf`):
 
 ```bash
 docker build -t mcskin-web .
-docker run -p 8080:80 mcskin-web
+docker run -p 3000:3000 mcskin-web
 ```
 
-Danach `http://localhost:8080` öffnen. Das Image enthält gzip, Security-Header,
+Danach `http://localhost:3000` öffnen. Das Image enthält gzip, Security-Header,
 Asset-Caching und die eigene 404-Seite. Als rein statische Seite läuft sie
 genauso auf GitHub Pages, Cloudflare Pages, Netlify oder Vercel — einfach das
 Repo verbinden, kein Build-Command nötig.
