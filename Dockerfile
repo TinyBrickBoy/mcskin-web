@@ -1,19 +1,41 @@
-# mcskin-web — statische Website, ausgeliefert über nginx.
+# mcskin-web — Next.js (standalone output) served by Node on port 3000.
 # Build:  docker build -t mcskin-web .
 # Run:    docker run -p 3000:3000 mcskin-web   ->   http://localhost:3000
-FROM nginx:1.27-alpine
+FROM node:20-alpine AS base
 
-# Eigene Server-Konfiguration (Caching, 404-Seite, SVG-MIME).
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# --- dependencies ---------------------------------------------------------
+FROM base AS deps
+WORKDIR /app
+COPY package.json package-lock.json* ./
+RUN npm install --no-audit --no-fund
 
-# Statische Inhalte ins Webroot.
-COPY index.html docs.html 404.html robots.txt sitemap.xml favicon.svg /usr/share/nginx/html/
-COPY assets/ /usr/share/nginx/html/assets/
+# --- build ----------------------------------------------------------------
+FROM base AS builder
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
 
+# --- runtime --------------------------------------------------------------
+FROM base AS runner
+WORKDIR /app
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
+
+RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
+
+# Standalone server + static assets (output: "standalone" in next.config.mjs).
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
 EXPOSE 3000
 
-# Healthcheck gegen die Startseite.
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
   CMD wget -qO- http://localhost:3000/ >/dev/null 2>&1 || exit 1
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["node", "server.js"]

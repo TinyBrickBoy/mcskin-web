@@ -35,8 +35,22 @@
   --shadow-glow: 0 0 0 1px var(--border), 0 20px 60px -20px var(--brand-glow);
 }
 
+/* Light theme tokens — applied on explicit choice, OR via system preference
+   when the user has not made a manual choice (data-theme attribute unset). */
+[data-theme="light"] {
+  --bg: #f7faf8;
+  --bg-soft: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f5f3;
+  --border: #e2eae5;
+  --border-soft: #edf2ef;
+  --text: #0c1512;
+  --text-soft: #3f504a;
+  --text-dim: #6b7c75;
+  --shadow: 0 10px 40px -16px rgba(20, 40, 30, 0.18);
+}
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #f7faf8;
     --bg-soft: #ffffff;
     --surface: #ffffff;
@@ -133,6 +147,22 @@ img { max-width: 100%; display: block; }
 }
 .nav-links a:hover { color: var(--text); }
 .nav-toggle { display: none; }
+
+/* Theme switcher */
+.theme-toggle {
+  width: 40px; height: 40px;
+  display: inline-grid; place-items: center;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  flex: none;
+}
+.theme-toggle:hover { color: var(--brand); border-color: var(--brand); }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle svg { width: 18px; height: 18px; }
 
 /* ---------------------------------------------------------------- Buttons - */
 .btn {
@@ -319,7 +349,7 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin: 1
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: flex-end;
   margin-bottom: 26px;
 }
 .field { display: flex; flex-direction: column; gap: 6px; }
@@ -420,8 +450,9 @@ input[type="range"] { accent-color: var(--brand); width: 100%; }
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
+[data-theme="light"] .code-block { background: #0c1512; }
 @media (prefers-color-scheme: light) {
-  .code-block { background: #0c1512; }
+  :root:not([data-theme]) .code-block { background: #0c1512; }
 }
 .code-block .bar {
   display: flex; align-items: center; gap: 8px;
@@ -595,11 +626,12 @@ table.params td:first-child { font-family: var(--mono); color: var(--brand); whi
   .nav-links a { padding: 12px 24px; }
   .nav-links .btn { margin: 8px 24px; justify-content: center; }
   .nav-toggle {
-    display: inline-flex; margin-left: auto;
+    display: inline-flex;
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
     width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
     align-items: center; justify-content: center;
   }
+  .theme-toggle { margin-left: auto; }
 }
 @media (max-width: 560px) {
   .features { grid-template-columns: 1fr; }
