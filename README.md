@@ -39,6 +39,20 @@ npx serve .
 
 Danach `http://localhost:5173` öffnen.
 
+## Deployment mit Docker
+
+Die Seite wird über nginx ausgeliefert (siehe `Dockerfile` und `nginx.conf`):
+
+```bash
+docker build -t mcskin-web .
+docker run -p 8080:80 mcskin-web
+```
+
+Danach `http://localhost:8080` öffnen. Das Image enthält gzip, Security-Header,
+Asset-Caching und die eigene 404-Seite. Als rein statische Seite läuft sie
+genauso auf GitHub Pages, Cloudflare Pages, Netlify oder Vercel — einfach das
+Repo verbinden, kein Build-Command nötig.
+
 ## Konfiguration
 
 Die API-Base-URL ist `https://api.mcskin.me`. Zum Ändern (z. B. für eine

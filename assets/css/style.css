@@ -295,20 +295,16 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin: 1
 }
 .feature:hover { transform: translateY(-3px); border-color: var(--brand); }
 .feature:hover::before { opacity: 1; }
-.feature h3 {
-  margin: 0 0 8px;
-  font-size: 1.08rem;
-  display: flex;
-  align-items: center;
-  gap: 9px;
+.feature .ico {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--brand-glow);
+  font-size: 1.4rem;
+  line-height: 1;
+  margin-bottom: 14px;
 }
-.feature h3::before {
-  content: "";
-  width: 7px; height: 7px;
-  border-radius: 2px;
-  background: var(--brand);
-  flex: none;
-}
+.feature h3 { margin: 0 0 8px; font-size: 1.08rem; }
 .feature p { margin: 0; color: var(--text-soft); font-size: 0.95rem; }
 
 /* ---------------------------------------------------------------- Playground */
