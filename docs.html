@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0f10" />
+
+  <title>API-Dokumentation — mcskin.me | Minecraft Skin & Avatar API</title>
+  <meta name="description" content="Vollständige Dokumentation der mcskin Minecraft-Skin- & Avatar-API: alle Endpoints (skin, face, head, avatar, body, pfp), Parameter, Größen, Statuscodes, Caching und Beispiele." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mcskin.me/docs.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="mcskin.me" />
+  <meta property="og:title" content="API-Dokumentation — mcskin.me" />
+  <meta property="og:description" content="Alle Endpoints, Parameter, Statuscodes und Beispiele der Minecraft Skin- & Avatar-API." />
+  <meta property="og:url" content="https://mcskin.me/docs.html" />
+  <meta property="og:image" content="https://mcskin.me/assets/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.mcskin.me" crossorigin />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "mcskin API-Dokumentation",
+    "description": "Referenz der Minecraft Skin- & Avatar-API: Endpoints, Parameter, Statuscodes und Beispiele.",
+    "inLanguage": "de",
+    "url": "https://mcskin.me/docs.html",
+    "author": { "@type": "Organization", "name": "mcskin.me" }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="mcskin.me Startseite"><span>mcskin<b>.me</b></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
+        <a href="/#features">Features</a>
+        <a href="/#playground">Playground</a>
+        <a href="/docs.html">Docs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/tinybrickboy/mcskin-api" rel="noopener" target="_blank">GitHub ↗</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="docs-layout">
+      <!-- ==================================================== Sidebar -->
+      <aside class="docs-nav" aria-label="Dokumentations-Navigation">
+        <div class="group">
+          <h6>Einstieg</h6>
+          <a href="#introduction">Einführung</a>
+          <a href="#base-url">Base-URL</a>
+          <a href="#auth">Authentifizierung</a>
+          <a href="#players">Spieler & UUIDs</a>
+          <a href="#sizing">Bildgröße</a>
+          <a href="#caching">Caching</a>
+        </div>
+        <div class="group">
+          <h6>Endpoints</h6>
+          <a href="#skin">GET /skin</a>
+          <a href="#face">GET /face</a>
+          <a href="#head">GET /head</a>
+          <a href="#avatar">GET /avatar</a>
+          <a href="#body">GET /body</a>
+          <a href="#pfp">GET /pfp</a>
+          <a href="#health">GET /health</a>
+          <a href="#index">GET /</a>
+        </div>
+        <div class="group">
+          <h6>Weiteres</h6>
+          <a href="#errors">Fehler & Statuscodes</a>
+          <a href="#default-skin">Fallback-Skin</a>
+          <a href="#self-hosting">Self-Hosting</a>
+        </div>
+      </aside>
+
+      <!-- ==================================================== Content -->
+      <main class="docs-content">
+        <section id="introduction">
+          <span class="eyebrow">API-Referenz</span>
+          <h1>Dokumentation</h1>
+          <p class="lede">Die mcskin-API löst Minecraft-Benutzernamen oder UUIDs über die offiziellen Mojang-Server auf, holt die Skin-Textur und rendert daraus fertige PNG-Bilder: rohe Textur, Gesicht, Kopf mit Hut-Layer, Ganzkörper und stilisierter Avatar.</p>
+          <p>Alle Endpoints sind per <code class="inline">GET</code> erreichbar und benötigen keinen API-Key. Bild-Endpoints liefern <code class="inline">image/png</code>, die Service-Endpoints liefern JSON.</p>
+        </section>
+
+        <section id="base-url">
+          <h2>Base-URL</h2>
+          <p>Alle Pfade sind relativ zur öffentlichen Base-URL:</p>
+          <div class="code-block">
+            <div class="bar"><span class="tab">Base-URL</span><button class="copy-btn" data-copy="base">Kopieren</button></div>
+            <pre id="code-base">https://api.mcskin.me</pre>
+          </div>
+        </section>
+
+        <section id="auth">
+          <h2>Authentifizierung</h2>
+          <p>Keine. Die API ist öffentlich und frei nutzbar — kein API-Key, keine Header, keine Registrierung. Du kannst die URLs direkt in einem <code class="inline">&lt;img&gt;</code>-Tag verwenden.</p>
+          <div class="note">
+            <strong>Fair use:</strong> Bitte cache Bilder auf deiner Seite und überflute die API nicht. Antworten enthalten <code class="inline">Cache-Control: public, max-age=300</code>, damit Browser und CDNs sie 5 Minuten lokal halten.
+          </div>
+        </section>
+
+        <section id="players">
+          <h2>Spieler & UUIDs</h2>
+          <p>Der Pfad-Parameter <code class="inline">{player}</code> akzeptiert beides:</p>
+          <ul>
+            <li>einen <strong>Benutzernamen</strong>, z. B. <code class="inline">Notch</code></li>
+            <li>eine <strong>UUID</strong> mit oder ohne Bindestriche, z. B. <code class="inline">069a79f4-44e9-4726-a5be-fca90e38aaf5</code> oder <code class="inline">069a79f444e94726a5befca90e38aaf5</code></li>
+          </ul>
+          <p>Benutzernamen werden zuerst über Mojang in eine UUID aufgelöst und zwischengespeichert. Groß-/Kleinschreibung spielt keine Rolle.</p>
+        </section>
+
+        <section id="sizing">
+          <h2>Bildgröße</h2>
+          <p>Steuere die Ausgabegröße mit dem Query-Parameter <code class="inline">?size=N</code>.</p>
+          <table class="params">
+            <thead><tr><th>Parameter</th><th>Typ</th><th>Default</th><th>Bereich</th><th>Beschreibung</th></tr></thead>
+            <tbody>
+              <tr><td>size</td><td>integer</td><td>128</td><td>1 – 512</td><td>Kantenlänge des Bildes in Pixeln. Werte außerhalb des Bereichs oder ungültige Eingaben fallen auf den Default zurück; Werte &gt; 512 werden auf 512 begrenzt.</td></tr>
+            </tbody>
+          </table>
+          <p>Skaliert wird per <strong>Nearest-Neighbor</strong> — die Pixel bleiben gestochen scharf, ohne Unschärfe. Setze in CSS <code class="inline">image-rendering: pixelated;</code> für scharfe Darstellung im Browser.</p>
+        </section>
+
+        <section id="caching">
+          <h2>Caching</h2>
+          <p>Die API hält intern einen TTL-Cache für Profile (Name→UUID) und Skin-Texturen (Standard 30&nbsp;Minuten). Bild-Antworten setzen zusätzlich den HTTP-Header <code class="inline">Cache-Control: public, max-age=300</code>. Der <code class="inline">/skin</code>-Endpoint liefert außerdem den Header <code class="inline">X-Skin-Model</code> mit dem Wert <code class="inline">classic</code> oder <code class="inline">slim</code>.</p>
+        </section>
+
+        <!-- =================================================== Endpoints -->
+        <section id="skin">
+          <h2>Rohe Skin-Textur</h2>
+          <div class="endpoint-doc">
+            <div class="sig"><span class="method">GET</span><code>/skin/{player}</code></div>
+            <p style="margin:6px 0 0">Liefert die unveränderte 64×64-Skin-Textur als PNG, genau wie von Mojang gespeichert. Der Parameter <code class="inline">size</code> wird hier ignoriert. Antwort enthält den Header <code class="inline">X-Skin-Model</code>.</p>
+          </div>
+          <div class="code-block">
+            <div class="bar"><span class="tab">Beispiel</span><button class="copy-btn" data-copy="skin">Kopieren</button></div>
+            <pre id="code-skin">curl <span class="s">"https://api.mcskin.me/skin/Notch"</span> -o skin.png</pre>
+          </div>
+        </section>
+
+        <section id="face">
+          <h2>Face</h2>
+          <div class="endpoint-doc">
+            <div class="sig"><span class="method">GET</span><code>/face/{player}</code></div>
+            <p style="margin:6px 0 0">Die 8×8-Gesichtsregion der Skin-Textur (ohne Hut-Layer), skaliert auf <code class="inline">size</code>×<code class="inline">size</code>.</p>
+          </div>
+          <img class="pixelated demo" data-variant="face" width="96" height="96" alt="Beispiel: /face/Notch" loading="lazy" />
+          <div class="code-block">
+            <div class="bar"><span class="tab">Beispiel</span><button class="copy-btn" data-copy="face">Kopieren</button></div>
+            <pre id="code-face">curl <span class="s">"https://api.mcskin.me/face/Notch?size=256"</span> -o face.png</pre>
+          </div>
+        </section>
+
+        <section id="head">
+          <h2>Head</h2>
+          <div class="endpoint-doc">
+            <div class="sig"><span class="method">GET</span><code>/head/{player}</code></div>
+            <p style="margin:6px 0 0">Das Gesicht mit darüber kompositiertem Hut-/Overlay-Layer (2. Ebene). Ideal als Spieler-Icon.</p>
+          </div>
+          <img class="pixelated demo" data-variant="head" width="96" height="96" alt="Beispiel: /head/Notch" loading="lazy" />
+          <div class="code-block">
+            <div class="bar"><span class="tab">Beispiel</span><button class="copy-btn" data-copy="head">Kopieren</button></div>
+            <pre id="code-head">curl <span class="s">"https://api.mcskin.me/head/jeb_?size=128"</span> -o head.png</pre>
+          </div>
+        </section>
+
+        <section id="avatar">
+          <h2>Avatar</h2>
+          <div class="endpoint-doc">
+            <div class="sig"><span class="method">GET</span><code>/avatar/{player}</code></div>
+            <p style="margin:6px 0 0">Alias für <a class="inline" href="#head">/head</a> — identische Ausgabe. Praktisch, wenn „avatar" in deiner App die natürlichere Bezeichnung ist.</p>
+          </div>
+          <div class="code-block">
+            <div class="bar"><span class="tab">Beispiel</span><button class="copy-btn" data-copy="avatar">Kopieren</button></div>
+            <pre id="code-avatar">curl <span class="s">"https://api.mcskin.me/avatar/Notch?size=128"</span> -o avatar.png</pre>
+          </div>
+        </section>
+
+        <section id="body">
+          <h2>Body</h2>
+          <div class="endpoint-doc">
+            <div class="sig"><span class="method">GET</span><code>/body/{player}</code></div>
+            <p style="margin:6px 0 0">Ein flacher, frontaler Ganzkörper-Render (Kopf inkl. Overlay, Torso, Arme, Beine). Die Breite entspricht etwa <code class="inline">size</code> Pixeln, das Bild ist doppelt so hoch wie breit.</p>
+          </div>
+          <img class="pixelated demo" data-variant="body" width="64" height="128" alt="Beispiel: /body/Notch" loading="lazy" />
+          <div class="code-block">
+            <div class="bar"><span class="tab">Beispiel</span><button class="copy-btn" data-copy="body">Kopieren</button></div>
+            <pre id="code-body">curl <span class="s">"https://api.mcskin.me/body/Notch?size=256"</span> -o body.png</pre>
+          </div>
+        </section>
+
+        <section id="pfp">
+          <h2>Avatar-Büste (pfp)</h2>
+          <div class="endpoint-doc">
+            <div class="sig"><span class="method">GET</span><code>/pfp/{player}</code></div>
+            <p style="margin:6px 0 0">Ein stilisierter 20×20-Büsten-Avatar (Kopf + Schultern) auf transparentem Hintergrund, mit dezenter Schattierung für etwas Tiefe. Unterstützt moderne (64×64) und Legacy-Skins (64×32). Perfekt als Profilbild.</p>
+          </div>
+          <img class="pixelated demo" data-variant="pfp" width="96" height="96" alt="Beispiel: /pfp/Notch" loading="lazy" />
+          <div class="code-block">
+            <div class="bar"><span class="tab">Beispiel</span><button class="copy-btn" data-copy="pfp">Kopieren</button></div>
+            <pre id="code-pfp">curl <span class="s">"https://api.mcskin.me/pfp/Notch?size=200"</span> -o pfp.png</pre>
+          </div>
+        </section>
+
+        <section id="health">
+          <h2>Healthcheck</h2>
+          <div class="endpoint-doc">
+            <div class="sig"><span class="method">GET</span><code>/health</code></div>
+            <p style="margin:6px 0 0">Schlanker Healthcheck für Monitoring/Uptime. Liefert immer Status <code class="inline">200</code>.</p>
+          </div>
+          <div class="code-block">
+            <div class="bar"><span class="tab">Antwort · 200</span><button class="copy-btn" data-copy="health">Kopieren</button></div>
+            <pre id="code-health">{ <span class="k">"status"</span>: <span class="s">"ok"</span> }</pre>
+          </div>
+        </section>
+
+        <section id="index">
+          <h2>API-Übersicht</h2>
+          <div class="endpoint-doc">
+            <div class="sig"><span class="method">GET</span><code>/</code></div>
+            <p style="margin:6px 0 0">Liefert eine maschinenlesbare Übersicht aller Endpoints als JSON.</p>
+          </div>
+          <div class="code-block">
+            <div class="bar"><span class="tab">Antwort · 200</span><button class="copy-btn" data-copy="index">Kopieren</button></div>
+            <pre id="code-index">{
+  <span class="k">"name"</span>: <span class="s">"mcskins"</span>,
+  <span class="k">"endpoints"</span>: [
+    <span class="s">"GET /skin/{player}"</span>,
+    <span class="s">"GET /face/{player}?size=N"</span>,
+    <span class="s">"GET /head/{player}?size=N"</span>,
+    <span class="s">"GET /avatar/{player}?size=N"</span>,
+    <span class="s">"GET /body/{player}?size=N"</span>,
+    <span class="s">"GET /pfp/{player}?size=N"</span>,
+    <span class="s">"GET /health"</span>
+  ],
+  <span class="k">"notes"</span>: <span class="s">"player = username or UUID; size 1-512 (default 128)"</span>
+}</pre>
+          </div>
+        </section>
+
+        <!-- =================================================== Errors -->
+        <section id="errors">
+          <h2>Fehler & Statuscodes</h2>
+          <p>Bei Fehlern liefern die Endpoints einen passenden HTTP-Status. Bild-Endpoints geben im Fehlerfall JSON zurück.</p>
+          <table class="params">
+            <thead><tr><th>Status</th><th>Bedeutung</th><th>Body</th></tr></thead>
+            <tbody>
+              <tr><td><span class="status-pill s2">200</span></td><td>Erfolg</td><td>PNG bzw. JSON</td></tr>
+              <tr><td><span class="status-pill s4">404</span></td><td>Spieler nicht gefunden</td><td><code class="inline">{"error":"player not found"}</code></td></tr>
+              <tr><td><span class="status-pill s5">502</span></td><td>Upstream-Fehler (Mojang) / ungültige Textur</td><td><code class="inline">{"error":"upstream error"}</code></td></tr>
+              <tr><td><span class="status-pill s5">504</span></td><td>Upstream-Timeout</td><td><code class="inline">{"error":"upstream timeout"}</code></td></tr>
+              <tr><td><span class="status-pill s5">500</span></td><td>Render fehlgeschlagen / interner Fehler</td><td>Plaintext</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="default-skin">
+          <h2>Fallback-Skin</h2>
+          <p>Existiert ein Spieler, hat aber <em>keinen</em> eigenen Skin gesetzt, ist das <strong>kein Fehler</strong>: Die API liefert automatisch einen deterministischen Standard-Skin (Steve bzw. Alex), abgeleitet aus der UUID. Du bekommst also immer ein gültiges Bild zurück, solange der Spieler existiert.</p>
+        </section>
+
+        <section id="self-hosting">
+          <h2>Self-Hosting</h2>
+          <p>Die API ist Open Source (Go, reine Standard-Library, keine externen Dependencies) und lässt sich in Sekunden selbst betreiben.</p>
+          <div class="code-block">
+            <div class="bar"><span class="tab">Go</span><button class="copy-btn" data-copy="run">Kopieren</button></div>
+            <pre id="code-run"><span class="c"># Direkt starten</span>
+go run ./cmd/mcskins
+
+<span class="c"># oder bauen</span>
+go build -o mcskins ./cmd/mcskins && ./mcskins</pre>
+          </div>
+          <div class="code-block" style="margin-top:14px">
+            <div class="bar"><span class="tab">Docker</span><button class="copy-btn" data-copy="docker">Kopieren</button></div>
+            <pre id="code-docker">docker build -t mcskins .
+docker run -p 3000:3000 mcskins</pre>
+          </div>
+          <h3>Konfiguration</h3>
+          <table class="params">
+            <thead><tr><th>Variable</th><th>Default</th><th>Bedeutung</th></tr></thead>
+            <tbody>
+              <tr><td>MCSKINS_ADDR</td><td>:8080</td><td>Listen-Adresse (Docker-Image: :3000)</td></tr>
+              <tr><td>MCSKINS_CACHE_TTL_SECONDS</td><td>1800</td><td>Cache-Lebensdauer in Sekunden</td></tr>
+            </tbody>
+          </table>
+          <p>Quellcode auf GitHub: <a class="inline" href="https://github.com/tinybrickboy/mcskin-api" rel="noopener" target="_blank">tinybrickboy/mcskin-api</a>.</p>
+          <div class="note warn">
+            <strong>Hinweis:</strong> mcskin ist ein inoffizielles Community-Projekt und nicht mit Mojang oder Microsoft affiliiert. „Minecraft" ist eine Marke von Mojang AB.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> mcskin.me · MIT-Lizenz</span>
+        <span><a href="/">Startseite</a> · <a href="https://github.com/tinybrickboy/mcskin-api" rel="noopener" target="_blank">GitHub</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Kopiert ✓</div>
+  <script src="/assets/js/main.js" defer></script>
+  <script>
+    /* Load live demo images for endpoint examples */
+    (function () {
+      var API = "https://api.mcskin.me";
+      Array.prototype.forEach.call(document.querySelectorAll("img.demo[data-variant]"), function (img) {
+        var v = img.getAttribute("data-variant");
+        var size = v === "body" ? 160 : 128;
+        img.src = API + "/" + v + "/Notch?size=" + size;
+        img.style.marginBottom = "14px";
+      });
+    })();
+  </script>
+</body>
+</html>

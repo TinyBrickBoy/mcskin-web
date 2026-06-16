@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0f10" />
+
+  <title>mcskin.me — Minecraft Skin & Avatar API | Faces, Heads, Bodies</title>
+  <meta name="description" content="Schnelle, kostenlose Minecraft Skin- und Avatar-API. Rendere Faces, Heads, Bodys und Avatare per Benutzername oder UUID — als PNG, ohne API-Key, mit Caching. Direkt im Browser nutzbar." />
+  <meta name="keywords" content="Minecraft API, Skin API, Avatar API, Minecraft Skin Render, Minecraft Head, Minecraft Face, Minecraft Body, UUID, Mojang API, Player Head, mcskin" />
+  <meta name="author" content="mcskin.me" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mcskin.me/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="mcskin.me" />
+  <meta property="og:title" content="mcskin.me — Minecraft Skin & Avatar API" />
+  <meta property="og:description" content="Rendere Minecraft Faces, Heads, Bodys und Avatare per Benutzername oder UUID. Schnell, kostenlos, ohne API-Key." />
+  <meta property="og:url" content="https://mcskin.me/" />
+  <meta property="og:image" content="https://mcskin.me/assets/og-image.svg" />
+  <meta property="og:locale" content="de_DE" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="mcskin.me — Minecraft Skin & Avatar API" />
+  <meta name="twitter:description" content="Rendere Minecraft Faces, Heads, Bodys und Avatare per Benutzername oder UUID. Schnell, kostenlos, ohne API-Key." />
+  <meta name="twitter:image" content="https://mcskin.me/assets/og-image.svg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.mcskin.me" crossorigin />
+  <link rel="dns-prefetch" href="https://api.mcskin.me" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://mcskin.me/#website",
+        "url": "https://mcskin.me/",
+        "name": "mcskin.me",
+        "description": "Minecraft Skin & Avatar API",
+        "inLanguage": "de"
+      },
+      {
+        "@type": "WebAPI",
+        "name": "mcskin API",
+        "description": "REST-API zum Rendern von Minecraft-Skins, -Faces, -Heads, -Bodys und -Avataren per Benutzername oder UUID.",
+        "documentation": "https://mcskin.me/docs.html",
+        "termsOfService": "https://mcskin.me/docs.html",
+        "provider": { "@type": "Organization", "name": "mcskin.me", "url": "https://mcskin.me/" },
+        "url": "https://api.mcskin.me/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- ============================================================ Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="mcskin.me Startseite">
+        <span>mcskin<b>.me</b></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Hauptnavigation">
+        <a href="#features">Features</a>
+        <a href="#playground">Playground</a>
+        <a href="#endpoints">Endpoints</a>
+        <a href="/docs.html">Docs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/tinybrickboy/mcskin-api" rel="noopener" target="_blank">GitHub ↗</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================== Hero -->
+    <section class="hero container" style="padding-top:84px">
+      <div class="hero-text">
+        <span class="badge"><span class="dot"></span> Live · kein API-Key nötig</span>
+        <h1>Die <span class="grad">Minecraft Skin</span> & Avatar API</h1>
+        <p class="lead">Rendere Faces, Heads, Bodys und Avatare per Benutzername oder UUID — als sauberes PNG, blitzschnell und gecached.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#playground">Live ausprobieren</a>
+          <a class="btn btn-ghost" href="/docs.html">API-Docs lesen</a>
+        </div>
+        <div class="hero-meta">
+          <div class="stat"><div class="n">6+</div><div class="l">Render-Endpoints</div></div>
+          <div class="stat"><div class="n">1–512px</div><div class="l">Frei skalierbar</div></div>
+          <div class="stat"><div class="n">0</div><div class="l">Dependencies</div></div>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="false">
+        <div class="row">
+          <span class="badge"><span class="dot"></span> Notch</span>
+          <span class="url">api.mcskin.me</span>
+        </div>
+        <div class="render-grid" id="heroRenders">
+          <div class="render-tile"><img class="pixelated" data-variant="face" alt="Minecraft Face Render" /><div class="cap">/face</div></div>
+          <div class="render-tile"><img class="pixelated" data-variant="head" alt="Minecraft Head Render" /><div class="cap">/head</div></div>
+          <div class="render-tile"><img class="pixelated" data-variant="body" alt="Minecraft Body Render" /><div class="cap">/body</div></div>
+          <div class="render-tile"><img class="pixelated" data-variant="pfp" alt="Minecraft Avatar Render" /><div class="cap">/pfp</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== Features -->
+    <section id="features" class="container">
+      <div class="section-head">
+        <span class="eyebrow">Warum mcskin</span>
+        <h2>Alles, was du für Skins brauchst</h2>
+        <p>Eine schlanke API, die Minecraft-Benutzernamen und UUIDs über die offiziellen Mojang-Server auflöst und daraus fertige Bilder rendert.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <h3>Blitzschnell & gecached</h3>
+          <p>Antworten werden per TTL-Cache zwischengespeichert — wiederholte Anfragen kommen sofort, Mojang wird geschont.</p>
+        </article>
+        <article class="feature">
+          <h3>Kein API-Key</h3>
+          <p>Einfach die URL aufrufen. Keine Registrierung, keine Tokens, kein Setup — direkt im <code class="inline">&lt;img&gt;</code>-Tag nutzbar.</p>
+        </article>
+        <article class="feature">
+          <h3>Mehrere Render-Typen</h3>
+          <p>Rohe Skin-Textur, Face, Head mit Hut-Layer, Ganzkörper und stilisierter Büsten-Avatar — aus einer Quelle.</p>
+        </article>
+        <article class="feature">
+          <h3>Name oder UUID</h3>
+          <p>Übergib einen Benutzernamen oder eine UUID (mit oder ohne Bindestriche). Beides wird automatisch aufgelöst.</p>
+        </article>
+        <article class="feature">
+          <h3>Frei skalierbar</h3>
+          <p>Mit <code class="inline">?size=N</code> (1–512px) skalierst du jedes Bild — per Nearest-Neighbor für gestochen scharfe Pixel.</p>
+        </article>
+        <article class="feature">
+          <h3>Fallback-Skin</h3>
+          <p>Spieler ohne eigenen Skin bekommen automatisch einen deterministischen Steve/Alex-Skin — nie ein Fehler-Bild.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== Playground -->
+    <section id="playground" class="container">
+      <div class="section-head">
+        <span class="eyebrow">Interaktiv</span>
+        <h2>Playground</h2>
+        <p>Gib einen Spielernamen oder eine UUID ein und sieh alle Render-Varianten live — direkt von <code class="inline">api.mcskin.me</code>.</p>
+      </div>
+      <div class="playground">
+        <div class="pg-controls">
+          <div class="field">
+            <label for="pgPlayer">Spieler (Name oder UUID)</label>
+            <input type="text" id="pgPlayer" value="Notch" autocomplete="off" spellcheck="false" placeholder="z. B. Notch" />
+          </div>
+          <div class="field range">
+            <label for="pgSize">Größe: <span class="val" id="pgSizeVal">128</span> px</label>
+            <input type="range" id="pgSize" min="16" max="512" step="8" value="128" />
+          </div>
+          <button class="btn btn-primary" id="pgRun">Rendern</button>
+        </div>
+        <div class="pg-grid" id="pgGrid">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== Endpoints -->
+    <section id="endpoints" class="container">
+      <div class="section-head">
+        <span class="eyebrow">Referenz</span>
+        <h2>Endpoints im Überblick</h2>
+        <p>Alle Endpoints sind <code class="inline">GET</code> und liefern PNG-Bilder (außer <code class="inline">/health</code> und <code class="inline">/</code>). Vollständige Details in den <a class="inline" href="/docs.html">Docs</a>.</p>
+      </div>
+      <div class="endpoint-list">
+        <a class="endpoint" href="/docs.html#skin"><span class="method">GET</span><span class="path">/skin/{player}</span><span class="desc">Rohe Skin-Textur (64×64 PNG)</span></a>
+        <a class="endpoint" href="/docs.html#face"><span class="method">GET</span><span class="path">/face/{player}</span><span class="desc">8×8 Gesicht, skaliert</span></a>
+        <a class="endpoint" href="/docs.html#head"><span class="method">GET</span><span class="path">/head/{player}</span><span class="desc">Gesicht inkl. Hut-/Overlay-Layer</span></a>
+        <a class="endpoint" href="/docs.html#avatar"><span class="method">GET</span><span class="path">/avatar/{player}</span><span class="desc">Alias für /head</span></a>
+        <a class="endpoint" href="/docs.html#body"><span class="method">GET</span><span class="path">/body/{player}</span><span class="desc">Flacher Ganzkörper-Render</span></a>
+        <a class="endpoint" href="/docs.html#pfp"><span class="method">GET</span><span class="path">/pfp/{player}</span><span class="desc">Stilisierter Büsten-Avatar</span></a>
+        <a class="endpoint" href="/docs.html#health"><span class="method">GET</span><span class="path">/health</span><span class="desc">Healthcheck (JSON)</span></a>
+      </div>
+    </section>
+
+    <!-- ========================================================== Quickstart -->
+    <section id="quickstart" class="container">
+      <div class="section-head">
+        <span class="eyebrow">Quickstart</span>
+        <h2>In Sekunden integriert</h2>
+        <p>Keine Library, kein Key. Hänge einfach den Spielernamen an die URL — überall, wo du eine Bild-URL nutzen kannst.</p>
+      </div>
+      <div class="code-tabs">
+        <div class="code-block">
+          <div class="bar"><span class="tab">HTML</span><button class="copy-btn" data-copy="html">Kopieren</button></div>
+          <pre id="code-html"><span class="k">&lt;img</span> src=<span class="s">"https://api.mcskin.me/head/Notch?size=128"</span>
+     alt=<span class="s">"Notch"</span> <span class="k">/&gt;</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="bar"><span class="tab">JavaScript</span><button class="copy-btn" data-copy="js">Kopieren</button></div>
+          <pre id="code-js"><span class="k">const</span> url = <span class="s">`https://api.mcskin.me/body/${player}?size=256`</span>;
+<span class="k">const</span> res = <span class="k">await</span> fetch(url);
+<span class="k">const</span> blob = <span class="k">await</span> res.blob(); <span class="c">// PNG</span></pre>
+        </div>
+        <div class="code-block">
+          <div class="bar"><span class="tab">cURL</span><button class="copy-btn" data-copy="curl">Kopieren</button></div>
+          <pre id="code-curl"><span class="c"># Avatar als Datei speichern</span>
+curl <span class="s">"https://api.mcskin.me/pfp/Notch?size=200"</span> \
+  -o notch.png</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== CTA -->
+    <section class="container">
+      <div class="cta">
+        <span class="eyebrow">Loslegen</span>
+        <h2>Bereit für deinen ersten Render?</h2>
+        <p>Lies die vollständige Dokumentation mit allen Endpoints, Parametern, Statuscodes und Beispielen — oder schau dir den Quellcode an.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/docs.html">Zur Dokumentation</a>
+          <a class="btn btn-ghost" href="https://github.com/tinybrickboy/mcskin-api" rel="noopener" target="_blank">Quellcode ansehen ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/"><span>mcskin<b>.me</b></span></a>
+          <p style="margin-top:12px;max-width:34ch">Eine schnelle, schlanke Minecraft-Skin- & Avatar-API. Gebaut mit Go, in reiner Standard-Library.</p>
+        </div>
+        <div>
+          <h5>Produkt</h5>
+          <a href="#features">Features</a>
+          <a href="#playground">Playground</a>
+          <a href="#endpoints">Endpoints</a>
+        </div>
+        <div>
+          <h5>Entwickler</h5>
+          <a href="/docs.html">Dokumentation</a>
+          <a href="/docs.html#self-hosting">Self-Hosting</a>
+          <a href="https://api.mcskin.me/health" rel="noopener" target="_blank">API-Status</a>
+        </div>
+        <div>
+          <h5>Projekt</h5>
+          <a href="https://github.com/tinybrickboy/mcskin-api" rel="noopener" target="_blank">API-Repo</a>
+          <a href="https://github.com/tinybrickboy/mcskin-web" rel="noopener" target="_blank">Web-Repo</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> mcskin.me · MIT-Lizenz</span>
+        <span>Nicht mit Mojang oder Microsoft affiliiert.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Kopiert ✓</div>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
