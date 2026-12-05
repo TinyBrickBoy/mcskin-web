@@ -255,7 +255,7 @@ export default function Home() {
               <a
                 href="https://github.com/tinybrickboy/mcskin-api"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 className="btn btn-secondary"
               >
                 View source

@@ -46,7 +46,7 @@ export default function Header() {
           <a
             href="https://github.com/tinybrickboy/mcskin-api"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="hidden items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-[13px] font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg sm:inline-flex"
           >
             <GitHubIcon className="size-4" />
@@ -81,7 +81,7 @@ export default function Header() {
           <a
             href="https://github.com/tinybrickboy/mcskin-api"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="block rounded-md px-2 py-2 text-sm text-fg-muted hover:bg-surface-2 hover:text-fg"
           >
             GitHub ↗

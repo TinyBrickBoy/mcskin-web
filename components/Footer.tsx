@@ -55,7 +55,7 @@ export function Footer() {
                       <a
                         href={l.href}
                         target="_blank"
-                        rel="noopener"
+                        rel="noopener noreferrer"
                         className="text-sm text-fg-muted transition-colors hover:text-fg"
                       >
                         {l.label}
@@ -97,7 +97,7 @@ export function FooterSlim() {
           <a
             href="https://github.com/tinybrickboy/mcskin-api"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="transition-colors hover:text-fg"
           >
             GitHub

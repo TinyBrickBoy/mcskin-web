@@ -382,7 +382,7 @@ docker run -p 3000:3000 mcskins`}
                 className="link"
                 href="https://github.com/tinybrickboy/mcskin-api"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
               >
                 tinybrickboy/mcskin-api
               </a>
