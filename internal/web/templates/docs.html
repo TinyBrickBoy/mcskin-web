@@ -1,0 +1,169 @@
+{{define "title"}}API Documentation — mcskin.me{{end}}
+{{define "description"}}Complete API reference for mcskin.me. Endpoints, sizing, caching, error codes, and self-hosting guide.{{end}}
+{{define "canonical"}}/docs{{end}}
+{{define "og_title"}}API Documentation — mcskin.me{{end}}
+{{define "og_url"}}/docs{{end}}
+
+{{define "footer"}}
+<footer class="border-t border-border">
+  <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
+    <span>&copy; {{.Year}} mcskin.me &middot; MIT License</span>
+    <span class="flex gap-4">
+      <a href="/" class="transition-colors hover:text-fg">Home</a>
+      <a href="https://github.com/tinybrickboy/mcskin-api" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-fg">GitHub</a>
+    </span>
+  </div>
+</footer>
+{{end}}
+
+{{define "content"}}
+<div class="mx-auto flex max-w-6xl gap-10 px-5 py-10">
+  <aside class="sticky top-20 hidden h-fit max-h-[calc(100vh-6rem)] w-52 shrink-0 overflow-y-auto lg:block">
+    <nav id="docs-nav" class="space-y-1 border-l border-border text-sm">
+      <span class="mb-2 block pl-4 text-[10px] font-semibold uppercase tracking-widest text-fg-subtle">Getting Started</span>
+      <a href="#base-url" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Base URL</a>
+      <a href="#authentication" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Authentication</a>
+      <a href="#players" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Players</a>
+      <a href="#sizing" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Sizing</a>
+      <a href="#caching" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Caching</a>
+      <span class="mb-2 mt-5 block pl-4 text-[10px] font-semibold uppercase tracking-widest text-fg-subtle">Endpoints</span>
+      <a href="#skin" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Skin</a>
+      <a href="#face" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Face</a>
+      <a href="#head" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Head</a>
+      <a href="#body" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Body</a>
+      <a href="#pfp" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Avatar (pfp)</a>
+      <a href="#health" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Health</a>
+      <span class="mb-2 mt-5 block pl-4 text-[10px] font-semibold uppercase tracking-widest text-fg-subtle">Reference</span>
+      <a href="#errors" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Errors</a>
+      <a href="#fallback" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Fallback Skin</a>
+      <a href="#self-hosting" class="-ml-px block border-l border-transparent py-1.5 pl-4 text-fg-muted transition-colors hover:border-border-strong hover:text-fg">Self-hosting</a>
+    </nav>
+  </aside>
+
+  <main class="doc min-w-0 flex-1">
+    <h1 class="text-3xl font-extrabold tracking-tight">API Documentation</h1>
+    <p class="mt-2 text-fg-muted">Everything you need to integrate mcskin.me.</p>
+
+    <section id="base-url">
+      <h2>Base URL</h2>
+      <p>All endpoints are served from:</p>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Base URL</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div><pre><code>{{.APIBase}}</code></pre></div>
+      <p>Responses are <code class="c">image/png</code> unless noted otherwise.</p>
+    </section>
+
+    <section id="authentication">
+      <h2>Authentication</h2>
+      <p>None. No API key, no OAuth, no headers.</p>
+    </section>
+
+    <section id="players">
+      <h2>Players</h2>
+      <p>Every endpoint accepts a <code class="c">player</code> parameter:</p>
+      <ul>
+        <li><strong>Username</strong> — e.g. <code class="c">Notch</code> (1–25 chars)</li>
+        <li><strong>UUID</strong> — e.g. <code class="c">069a79f444e94726a5befca90e38aaf5</code></li>
+      </ul>
+      <p>Case-insensitive. Invalid names return <code class="c">400</code>.</p>
+    </section>
+
+    <section id="sizing">
+      <h2>Sizing</h2>
+      <p>Add <code class="c">?size=N</code> to control output size.</p>
+      <table>
+        <thead><tr><th>Parameter</th><th>Default</th><th>Range</th></tr></thead>
+        <tbody><tr><td>size</td><td>128</td><td>8 – 512</td></tr></tbody>
+      </table>
+    </section>
+
+    <section id="caching">
+      <h2>Caching</h2>
+      <p><code class="c">Cache-Control: public, max-age=300</code>. Mojang lookups cached 60s internally.</p>
+    </section>
+
+    <section id="skin">
+      <h2>Skin</h2>
+      <h3><span class="method-badge">GET</span> /skin/:player</h3>
+      <p>Full raw skin texture, scaled to <code class="c">?size</code>.</p>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Example</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div><pre><code>GET {{.APIBase}}/skin/Notch</code></pre></div>
+      <div class="mt-3"><img src="{{.APIBase}}/skin/Notch?size=128" alt="Notch skin" class="pixelated rounded-lg border border-border" loading="lazy"/></div>
+    </section>
+
+    <section id="face">
+      <h2>Face</h2>
+      <h3><span class="method-badge">GET</span> /face/:player</h3>
+      <p>Front face (8×8) with hat overlay.</p>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Example</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div><pre><code>GET {{.APIBase}}/face/Notch?size=64</code></pre></div>
+      <div class="mt-3"><img src="{{.APIBase}}/face/Notch?size=128" alt="Notch face" class="pixelated rounded-lg border border-border" loading="lazy"/></div>
+    </section>
+
+    <section id="head">
+      <h2>Head</h2>
+      <h3><span class="method-badge">GET</span> /head/:player</h3>
+      <p>Isometric 3D head render.</p>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Example</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div><pre><code>GET {{.APIBase}}/head/Notch?size=128</code></pre></div>
+      <div class="mt-3"><img src="{{.APIBase}}/head/Notch?size=128" alt="Notch head" class="pixelated rounded-lg border border-border" loading="lazy"/></div>
+    </section>
+
+    <section id="body">
+      <h2>Body</h2>
+      <h3><span class="method-badge">GET</span> /body/:player</h3>
+      <p>Front-facing full body. Keeps aspect ratio.</p>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Example</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div><pre><code>GET {{.APIBase}}/body/Notch?size=128</code></pre></div>
+      <div class="mt-3"><img src="{{.APIBase}}/body/Notch?size=128" alt="Notch body" class="pixelated rounded-lg border border-border" loading="lazy"/></div>
+    </section>
+
+    <section id="pfp">
+      <h2>Avatar (pfp)</h2>
+      <h3><span class="method-badge">GET</span> /pfp/:player</h3>
+      <p>3D profile picture render. Great for chat avatars.</p>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Example</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div><pre><code>GET {{.APIBase}}/pfp/Notch?size=128</code></pre></div>
+      <div class="mt-3"><img src="{{.APIBase}}/pfp/Notch?size=128" alt="Notch pfp" class="pixelated rounded-lg border border-border" loading="lazy"/></div>
+    </section>
+
+    <section id="health">
+      <h2>Health</h2>
+      <h3><span class="method-badge">GET</span> /health</h3>
+      <p>Returns <code class="c">200</code> with JSON for uptime monitoring.</p>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Response</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div><pre><code>{ "status": "ok" }</code></pre></div>
+    </section>
+
+    <section id="errors">
+      <h2>Errors</h2>
+      <table>
+        <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>200</td><td>Success</td></tr>
+          <tr><td>400</td><td>Invalid player name or parameter</td></tr>
+          <tr><td>404</td><td>Player not found</td></tr>
+          <tr><td>500</td><td>Internal error</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="fallback">
+      <h2>Fallback Skin</h2>
+      <p>If a player has no custom skin or Mojang is unreachable, the default Steve skin is returned.</p>
+    </section>
+
+    <section id="self-hosting">
+      <h2>Self-hosting</h2>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Docker</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div><pre><code>docker run -d -p 3001:3001 ghcr.io/tinybrickboy/mcskin-api:latest</code></pre></div>
+      <h3>Environment variables</h3>
+      <table>
+        <thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>MCSKINS_ADDR</td><td>:3001</td><td>Listen address</td></tr>
+          <tr><td>MCSKINS_PROXIES</td><td></td><td>Proxy URLs for Mojang</td></tr>
+          <tr><td>MCSKINS_CACHE_TTL</td><td>60s</td><td>Cache duration</td></tr>
+        </tbody>
+      </table>
+      <p>Or build from source:</p>
+      <div class="code-block"><div class="code-header"><span class="text-xs font-medium text-fg-subtle">Build</span><button type="button" data-code-copy class="text-xs text-fg-subtle hover:text-accent">Copy</button></div>
+      <pre><code>git clone https://github.com/tinybrickboy/mcskin-api
+cd mcskin-api
+go build -o mcskin ./cmd/mcskins
+./mcskin</code></pre></div>
+    </section>
+  </main>
+</div>
+{{end}}

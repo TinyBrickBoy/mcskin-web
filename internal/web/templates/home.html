@@ -1,0 +1,173 @@
+{{define "title"}}mcskin.me — Minecraft Skin & Avatar API{{end}}
+{{define "content"}}
+<main>
+  <!-- Hero -->
+  <section class="flex min-h-[calc(100vh-3.5rem)] flex-col items-center justify-center border-b border-border px-5">
+    <div class="mx-auto max-w-6xl text-center">
+      <h1 class="mx-auto max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
+        Minecraft Skin &amp;<br/>
+        <span class="text-accent">Avatar API</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-lg text-lg text-fg-muted">
+        Render faces, heads, bodies and avatars by username or UUID. Fast, free, no API key.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="/docs" class="btn btn-primary">Documentation</a>
+        <a href="#playground" class="btn btn-secondary">Try it live</a>
+      </div>
+
+      <!-- Preview heads -->
+      <div class="mt-14 flex flex-wrap items-end justify-center gap-5">
+        {{range .PreviewPlayers}}
+        <div class="flex flex-col items-center gap-2">
+          <div class="card !p-3">
+            <img src="{{$.APIBase}}/head/{{.}}?size=80" alt="{{.}}" class="pixelated size-14 rounded-md" loading="lazy"/>
+          </div>
+          <span class="text-xs text-fg-subtle">{{.}}</span>
+        </div>
+        {{end}}
+      </div>
+
+      <!-- Terminal -->
+      <div class="mx-auto mt-14 max-w-xl">
+        <div class="code-block">
+          <div class="code-header">
+            <div class="flex items-center gap-1.5">
+              <span class="size-2.5 rounded-full bg-fg-subtle/30"></span>
+              <span class="size-2.5 rounded-full bg-fg-subtle/30"></span>
+              <span class="size-2.5 rounded-full bg-fg-subtle/30"></span>
+            </div>
+            <span class="font-mono text-[10px] text-fg-subtle">terminal</span>
+          </div>
+          <pre><code><span class="text-fg-subtle">$</span> curl {{.APIBase}}/head/Notch -o head.png</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="scroll-mt-20 border-b border-border py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-center text-2xl font-bold tracking-tight sm:text-3xl">Built for developers</h2>
+      <p class="mx-auto mt-3 max-w-md text-center text-fg-muted">Simple, fast, no nonsense.</p>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3 class="mt-4 font-semibold">Fast</h3>
+          <p class="mt-1.5 text-sm text-fg-muted">Millisecond responses. Pure Go, zero dependencies.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6"/></svg></div>
+          <h3 class="mt-4 font-semibold">5 render types</h3>
+          <p class="mt-1.5 text-sm text-fg-muted">Face, head, body, avatar, raw skin — one API.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3 class="mt-4 font-semibold">No API key</h3>
+          <p class="mt-1.5 text-sm text-fg-muted">Completely open. Just a URL and a player name.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M21 12a9 9 0 1 1-6.22-8.56"/><path d="M21 3v6h-6"/></svg></div>
+          <h3 class="mt-4 font-semibold">Cached</h3>
+          <p class="mt-1.5 text-sm text-fg-muted">60s Mojang cache, 5min HTTP cache. Always fast.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+          <h3 class="mt-4 font-semibold">Any size</h3>
+          <p class="mt-1.5 text-sm text-fg-muted">8px to 512px. Pixel-perfect scaling.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="size-5"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5a8.4 8.4 0 0 0-.67-2.19 7.7 7.7 0 0 0 .09-3.56s-1.18-.35-3.87 1.47a13.3 13.3 0 0 0-7.1 0C5.76 3.26 4.58 3.61 4.58 3.61a7.7 7.7 0 0 0 .09 3.56A8.4 8.4 0 0 0 4 9.5c0 3.5 3 5.5 6 5.5a4.8 4.8 0 0 0-1 3.5v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div>
+          <h3 class="mt-4 font-semibold">Open source</h3>
+          <p class="mt-1.5 text-sm text-fg-muted">MIT licensed. Self-host or contribute.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Playground -->
+  <section id="playground" class="scroll-mt-20 border-b border-border py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-center text-2xl font-bold tracking-tight sm:text-3xl">Playground</h2>
+      <p class="mx-auto mt-3 max-w-md text-center text-fg-muted">Enter a player name to preview all render types.</p>
+      <form id="playground-form" class="mx-auto mt-8 flex max-w-md items-center gap-2">
+        <input name="player" type="text" placeholder="Notch" autocomplete="off" spellcheck="false"
+          class="h-10 flex-1 rounded-lg border border-border bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle outline-none transition-colors focus:border-accent"/>
+        <button type="submit" class="btn btn-primary h-10" id="playground-render">Render</button>
+      </form>
+      <div class="mx-auto mt-3 flex max-w-md items-center gap-3">
+        <label class="text-sm text-fg-muted">Size</label>
+        <input name="size" type="range" min="8" max="512" value="128" form="playground-form"
+          class="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-surface-2 accent-accent"/>
+        <span id="size-label" class="min-w-[3.5rem] text-right font-mono text-sm text-fg-muted">128px</span>
+      </div>
+      <div id="playground-grid" class="mx-auto mt-8 grid max-w-4xl gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"></div>
+    </div>
+  </section>
+
+  <!-- Endpoints -->
+  <section id="endpoints" class="scroll-mt-20 border-b border-border py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-center text-2xl font-bold tracking-tight sm:text-3xl">Endpoints</h2>
+      <p class="mx-auto mt-3 max-w-md text-center text-fg-muted">Simple REST endpoints — just add a player name.</p>
+      <div class="mx-auto mt-10 max-w-2xl divide-y divide-border rounded-xl border border-border">
+        {{range .Endpoints}}
+        <div class="flex items-center gap-4 px-4 py-3">
+          <span class="method-badge">GET</span>
+          <code class="flex-1 truncate font-mono text-sm text-fg-muted">{{.Path}}</code>
+          <span class="hidden text-sm text-fg-subtle sm:inline">{{.Desc}}</span>
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section class="border-b border-border py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-center text-2xl font-bold tracking-tight sm:text-3xl">Quick Start</h2>
+      <p class="mx-auto mt-3 max-w-md text-center text-fg-muted">One line to embed a player head.</p>
+      <div class="mx-auto mt-10 max-w-2xl space-y-4">
+        <div class="code-block">
+          <div class="code-header">
+            <span class="text-xs font-medium text-fg-subtle">HTML</span>
+            <button type="button" data-code-copy class="text-xs text-fg-subtle transition-colors hover:text-accent">Copy</button>
+          </div>
+          <pre><code>&lt;img src="{{.APIBase}}/head/Notch?size=64" alt="Notch" /&gt;</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="text-xs font-medium text-fg-subtle">JavaScript</span>
+            <button type="button" data-code-copy class="text-xs text-fg-subtle transition-colors hover:text-accent">Copy</button>
+          </div>
+          <pre><code>const res = await fetch("{{.APIBase}}/head/Notch?size=128");
+const blob = await res.blob();
+const url = URL.createObjectURL(blob);</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20">
+    <div class="mx-auto max-w-6xl px-5 text-center">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Ready to build?</h2>
+      <p class="mx-auto mt-3 max-w-md text-fg-muted">Check the docs or jump straight into the code.</p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="/docs" class="btn btn-primary">Read the Docs</a>
+        <a href="https://github.com/tinybrickboy/mcskin-api" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg class="size-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.16c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.6c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1-.32 3.3 1.23a11.4 11.4 0 0 1 6.01 0c2.3-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.63-5.48 5.93a2.86 2.86 0 0 1 .82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+{{end}}

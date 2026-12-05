@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Fira Code", Menlo,
+    Consolas, monospace;
+}
+
+:root {
+  --bg: #09090b;
+  --bg-subtle: #0c0c0e;
+  --surface: #111113;
+  --surface-2: #1a1a1e;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --fg: #ededef;
+  --fg-muted: #a0a0ab;
+  --fg-subtle: #63636e;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.15);
+  --fg: #18181b;
+  --fg-muted: #52525b;
+  --fg-subtle: #71717a;
+  --accent: #059669;
+  --accent-hover: #047857;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #ffffff;
+    --bg-subtle: #fafafa;
+    --surface: #ffffff;
+    --surface-2: #f4f4f5;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.15);
+    --fg: #18181b;
+    --fg-muted: #52525b;
+    --fg-subtle: #71717a;
+    --accent: #059669;
+    --accent-hover: #047857;
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: color-mix(in oklab, var(--accent) 25%, transparent); }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5
+      text-sm font-medium transition-colors select-none
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    --tw-ring-offset-color: var(--bg);
+    --tw-ring-color: var(--accent);
+  }
+  .btn-primary {
+    background-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background-color: var(--accent-hover); }
+  .btn-secondary {
+    background-color: var(--surface);
+    color: var(--fg);
+    @apply border;
+  }
+  .btn-secondary:hover {
+    background-color: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+
+  .card {
+    @apply rounded-xl border border-border p-6 transition-colors;
+    background-color: var(--surface);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .icon-box {
+    @apply grid size-10 place-items-center rounded-lg;
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    color: var(--accent);
+  }
+
+  .method-badge {
+    @apply inline-flex items-center rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide;
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
+    color: var(--accent);
+  }
+}
+
+@utility pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+@utility shimmer {
+  background: linear-gradient(100deg, var(--surface-2) 30%, var(--border) 50%, var(--surface-2) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.code-block {
+  @apply overflow-hidden rounded-xl border border-border;
+  background: var(--bg-subtle);
+}
+.code-block .code-header {
+  @apply flex items-center justify-between border-b border-border px-4 py-2;
+}
+.code-block pre {
+  @apply overflow-x-auto p-4 font-mono text-sm text-fg-muted;
+}
+
+.doc h2 { @apply mt-2 mb-3 scroll-mt-24 text-xl font-semibold tracking-tight; }
+.doc h3 { @apply mt-8 mb-2 text-base font-semibold; }
+.doc p { @apply my-3 leading-7 text-fg-muted; }
+.doc ul { @apply my-3 list-disc space-y-1.5 pl-6 text-fg-muted; }
+.doc a.link {
+  color: var(--accent);
+  @apply font-medium underline underline-offset-2 hover:opacity-80;
+}
+.doc section { @apply scroll-mt-24 border-b border-border py-8 first:pt-0 last:border-0; }
+.doc code.c {
+  @apply rounded-md px-1.5 py-0.5 font-mono text-[0.85em];
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.doc table { @apply my-4 w-full border-collapse text-sm; }
+.doc th { @apply border-b border-border px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-fg-subtle; }
+.doc td { @apply border-b border-border px-3 py-2.5 align-top text-fg-muted; }
+.doc td:first-child { @apply font-mono text-[0.85em]; color: var(--accent); }
