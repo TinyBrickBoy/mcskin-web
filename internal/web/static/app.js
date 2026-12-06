@@ -42,7 +42,7 @@
   var form = document.getElementById("playground-form");
   if (form) {
     var input = form.querySelector("[name=player]");
-    var slider = form.querySelector("[name=size]");
+    var slider = document.querySelector("[name=size][form=playground-form]");
     var sizeLabel = document.getElementById("size-label");
     var grid = document.getElementById("playground-grid");
 
