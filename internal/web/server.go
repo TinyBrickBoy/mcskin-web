@@ -57,6 +57,7 @@ func New(siteURL, apiBase string) (*Server, error) {
 				{"/head/:player", "Isometric 3D head"},
 				{"/body/:player", "Full body front view"},
 				{"/pfp/:player", "3D profile picture"},
+				{"/3dpfp/:player", "3D profile picture (large)"},
 				{"/skin/:player", "Raw skin texture"},
 				{"/health", "API health check"},
 			},

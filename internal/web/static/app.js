@@ -50,8 +50,8 @@
       var player = (input.value.trim() || "Notch");
       var size = slider.value;
       if (sizeLabel) sizeLabel.textContent = size + "px";
-      var variants = ["face", "head", "body", "pfp", "skin"];
-      var labels = ["Face", "Head", "Body", "Avatar", "Skin"];
+      var variants = ["face", "head", "body", "pfp", "3dpfp", "skin"];
+      var labels = ["Face", "Head", "Body", "Avatar", "3D Avatar", "Skin"];
       grid.innerHTML = "";
       for (var i = 0; i < variants.length; i++) {
         var v = variants[i];
